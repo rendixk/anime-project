@@ -13,7 +13,7 @@ export const AllAnime = () => {
   const handleSearch = useCallback((query: string) => {
     setSearchQuery((prev) => {
       if(prev === query) return prev;
-      setLoading(true);
+      setLoading(false);
       setError("");
       return query
     })
@@ -23,7 +23,6 @@ export const AllAnime = () => {
     const loadData = async () => {
       try {
         const res = searchQuery ? await searchAnime(searchQuery) : await getKitsuAllAnime();
-
         setAnimeData(res);
       } catch (err) {
           console.error(err);

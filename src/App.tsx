@@ -1,9 +1,15 @@
 import React from 'react'
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { AllAnime } from './components/pages/jikan-api/All_anime'
 
 const App = () => {
   return (
     <React.Fragment>
-      <h1 className="text-3xl font-bold underline">Hello World</h1>
+      <BrowserRouter>
+        <Routes>
+          <Route path='/' element={<AllAnime/>}/>
+        </Routes>
+      </BrowserRouter>
     </React.Fragment>
   )
 }

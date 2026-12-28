@@ -1,6 +1,6 @@
 import React from 'react'
 import { BrowserRouter, Routes, Route } from "react-router-dom"
-import { AllAnime } from './components/pages/jikan-api/All_anime'
+import { AllAnime } from './components/pages/kitsu-api/All_anime'
 
 const App = () => {
   return (

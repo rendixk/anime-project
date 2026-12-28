@@ -7,10 +7,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import type { JikanAnime } from "@/components/types/jikan-types";
+import type { KitsuAnime } from "@/components/types/kitsu-types";
 
 export interface AnimeCardProps {
-  anime: JikanAnime;
+  anime: KitsuAnime;
 }
 
 const contentVariants = {
@@ -38,19 +38,29 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
+  const attr = anime.attributes;
   const image =
-    anime.images.webp.large_image_url ??
-    anime.images.jpg.large_image_url ??
-    anime.images.jpg.image_url ??
+    attr.posterImage?.large ??
+    attr.posterImage?.medium ??
+    attr.posterImage?.original ??
     "";
-  const title = anime.title_english ?? anime.title;
-  const badgeTop = anime.season ? anime.season.toUpperCase() : "SCORE";
-  const badgeBottom = anime.year ? String(anime.year) : anime.score ? String(anime.score) : "N/A";
-  const category = anime.type ?? anime.genres[0]?.name ?? "Anime";
-  const description = anime.synopsis ?? "No synopsis available.";
-  const runtime = `${anime.episodes ?? "?"} eps • ${anime.duration ?? "Unknown"}`;
-  const studio = anime.studios[0]?.name ?? anime.status ?? "Unknown Studio";
-  const membersText = anime.members ? `${anime.members.toLocaleString()} fans` : "N/A";
+  const title = attr.titles.en ?? attr.canonicalTitle;
+  const year = attr.startDate ? attr.startDate.slice(0, 4) : "N/A";
+  const ratingOutOf10 = attr.averageRating
+    ? (Number(attr.averageRating) / 10).toFixed(1)
+    : null;
+  const category = (attr.subtype ?? attr.showType ?? "Anime").toUpperCase();
+  const description = attr.synopsis ?? "No synopsis available.";
+  const runtime = `${attr.episodeCount ?? "?"} eps • ${
+    attr.episodeLength ? `${attr.episodeLength} min` : "Unknown"
+  }`;
+  const statusText = attr.status
+    ? attr.status.charAt(0).toUpperCase() + attr.status.slice(1)
+    : "Unknown Status";
+  const fansText = attr.userCount
+    ? `${attr.userCount.toLocaleString()} fans`
+    : "N/A";
+  const kitsuUrl = `https://kitsu.app/anime/${attr.slug}`;
 
   return (
     <motion.div
@@ -86,17 +96,17 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
             className="absolute top-3 left-3 flex min-w-13 flex-col items-center overflow-hidden rounded-lg bg-card px-0"
           >
             <span className="w-full bg-primary px-2 py-0.5 text-center text-[10px] font-semibold tracking-wide text-primary-foreground">
-              {badgeTop}
+              YEAR
             </span>
             <span className="px-2 py-1 text-base font-bold leading-none text-foreground">
-              {badgeBottom}
+              {year}
             </span>
           </motion.div>
 
-          {anime.score !== null && (
+          {ratingOutOf10 && (
             <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-card/90 px-2.5 py-1 text-xs font-semibold text-foreground backdrop-blur-sm">
               <Star className="size-3.5 fill-yellow-400 text-yellow-400" />
-              <span>{anime.score}</span>
+              <span>{ratingOutOf10}</span>
             </div>
           )}
         </div>
@@ -128,7 +138,7 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Tv className="size-4 shrink-0" />
-                <span className="line-clamp-1">{studio}</span>
+                <span className="line-clamp-1">{statusText}</span>
               </div>
             </motion.div>
 
@@ -140,7 +150,7 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
             >
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Users className="size-4 shrink-0" />
-                <span>{membersText}</span>
+                <span>{fansText}</span>
               </div>
 
               <MotionButton
@@ -149,7 +159,7 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <a href={anime.url} target="_blank" rel="noreferrer">
+                <a href={kitsuUrl} target="_blank" rel="noreferrer">
                   <ExternalLink className="size-4" />
                   Details
                 </a>

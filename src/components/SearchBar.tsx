@@ -1,0 +1,63 @@
+import { Search, X } from "lucide-react";
+import React, { useEffect, useState, type FormEvent } from "react";
+import { Button } from "./ui/button";
+
+interface SearchBarProps {
+    onSearch: (query: string) => void;
+}
+
+export const SearchBar = ({ onSearch }: SearchBarProps) => {
+    const [input, setInput] = useState<string>("");
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            onSearch(input.trim())
+        }, 400);
+
+        return (() => clearTimeout(timer))
+    }, [input, onSearch]);
+
+    const handleSubmit = (e: FormEvent) => {
+        e.preventDefault();
+        onSearch(input.trim());
+    }
+
+    const handleClear = () => {
+        setInput("");
+        onSearch("")
+    }
+
+    return (
+      <React.Fragment>
+        <form
+          onSubmit={handleSubmit}
+          className="mx-auto flex w-full max-w-xl items-center gap-2 p-6 pb-0"
+        >
+          <div className="relative flex-1">
+            <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Search anime (e.g., Naruto, Frieren)..."
+              className="h-10 w-full rounded-full border border-border bg-card pr-9 pl-9 text-sm text-foreground outline-none focus:border-primary"
+            />
+            {input && (
+              <button
+                type="button"
+                onClick={handleClear}
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                aria-label="Clear search"
+              >
+                <X className="size-4" />
+              </button>
+            )}
+          </div>
+
+          <Button type="submit" className="cursor-pointer rounded-full px-5">
+            Search
+          </Button>
+        </form>
+      </React.Fragment>
+    );
+}

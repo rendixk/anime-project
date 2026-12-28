@@ -18,3 +18,23 @@ export const getKitsuAllAnime = async (): Promise<KitsuAnime[]> => {
     throw error;
   }
 };
+
+export const searchAnime = async (
+  query: string,
+  limit = 20,
+  offset = 0
+): Promise<KitsuAnime[]> => {
+    try {
+    const res = await kitsuClient.get<KitsuAnimeResponse>("/anime", {
+      params: {
+        "filter[text]": query,
+        "page[limit]": limit,
+        "page[offset]": offset,
+      },
+    });
+    return res.data.data;
+  } catch (error) {
+    console.error("Failed to search Kitsu anime:", error);
+    throw error;
+  }
+}

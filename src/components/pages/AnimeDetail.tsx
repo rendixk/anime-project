@@ -112,17 +112,6 @@ export const AnimeDetail = () => {
             className="h-full w-full object-cover object-center"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-black/30" />
-
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => navigate(-1)}
-          className="absolute top-4 left-4 cursor-pointer rounded-full backdrop-blur-md "
-        >
-          <ArrowLeft className="mr-1.5 size-4" />
-          Back
-        </Button>
       </div>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">

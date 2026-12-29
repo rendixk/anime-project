@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { KitsuAnime } from "../../types/kitsu-types";
+import type { KitsuAnime } from "../types/kitsu-types";
 import { getKitsuAllAnime, searchAnime } from "@/components/api/kitsu-api";
 import AnimeCard from "@/components/shadcn-space/card/card-24";
 import { SearchBar } from "@/components/SearchBar";

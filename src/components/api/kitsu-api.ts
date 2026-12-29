@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { KitsuAnime, KitsuAnimeResponse } from "../types/kitsu-types";
+import type { KitsuAnime, KitsuAnimeResponse, KitsuIncludedResource, KitsuSingleAnimeResponse } from "../types/kitsu-types";
 
 const kitsuClient = axios.create({
   baseURL: "https://kitsu.app/api/edge",
@@ -35,6 +35,23 @@ export const searchAnime = async (
     return res.data.data;
   } catch (error) {
     console.error("Failed to search Kitsu anime:", error);
+    throw error;
+  }
+};
+
+export const getKitsuAnimeDetail = async (id: string): Promise<{anime: KitsuAnime, included: KitsuIncludedResource[]}> => {
+  try {
+    const res = await kitsuClient.get<KitsuSingleAnimeResponse>(`/anime/${id}`, {
+      params: {
+        include: "categories.genres"
+      }
+    });
+    return {
+      anime: res.data.data,
+      included: res.data.include ?? []
+    }
+  } catch (error) {
+    console.error("failed to fetch specific anime", error)
     throw error;
   }
 }

@@ -1,5 +1,3 @@
-"use client";
-
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { Clock, ExternalLink, Star, Tv, Users } from "lucide-react";
@@ -8,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import type { KitsuAnime } from "@/components/types/kitsu-types";
+import { Link } from "react-router-dom";
 
 export interface AnimeCardProps {
   anime: KitsuAnime;
@@ -60,8 +59,7 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
   const fansText = attr.userCount
     ? `${attr.userCount.toLocaleString()} fans`
     : "N/A";
-  const kitsuUrl = `https://kitsu.app/anime/${attr.slug}`;
-
+  
   return (
     <motion.div
       ref={ref}
@@ -159,10 +157,10 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <a href={kitsuUrl} target="_blank" rel="noreferrer">
+                <Link to={`/anime/${anime.id}`}>
                   <ExternalLink className="size-4" />
                   Details
-                </a>
+                </Link>
               </MotionButton>
             </motion.div>
           </motion.div>

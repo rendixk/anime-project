@@ -10,10 +10,40 @@ export interface KitsuAnimeResponse {
   };
 }
 
+export interface KitsuSingleAnimeResponse {
+  data: KitsuAnime;
+  include?: KitsuIncludedResource[];
+}
+
 export interface KitsuAnime {
   id: string;
   type: string;
   attributes: KitsuAnimeAttributes;
+  relationships?: {
+    categories?: { data: { id: string; type: string }[] };
+    episodes?: { data: { id: string; type: string }[] };
+  };
+}
+
+export interface KitsuIncludedResource {
+  id: string;
+  type: string; // e.g., "categories", "genres", "episodes", "characters"
+  attributes: {
+    title?: string;
+    name?: string;
+    canonicalTitle?: string;
+    number?: number;
+    synopsis?: string | null;
+    airdate?: string | null;
+    length?: number | null;
+    image?: {
+      original?: string;
+      medium?: string;
+    } | null;
+    thumbnail?: {
+      original?: string;
+    } | null;
+  };
 }
 
 export interface KitsuAnimeAttributes {

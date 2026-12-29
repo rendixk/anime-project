@@ -125,10 +125,8 @@ export const AnimeDetail = () => {
         </Button>
       </div>
 
-      {/* 3. Main Content Container */}
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row">
-          {/* Left Column: Overlapping Poster (fixed z-index & mobile margin) */}
           <div className="relative z-10 -mt-16 w-36 shrink-0 sm:-mt-28 sm:w-48">
             <div className="overflow-hidden rounded-xl border border-border bg-card shadow-lg">
               {posterImg ? (
@@ -145,7 +143,6 @@ export const AnimeDetail = () => {
             </div>
           </div>
 
-          {/* Right Column: Title, Rating, Trailer, Synopsis, Details */}
           <div className="flex-1 pt-2 sm:pt-4">
             <div className="flex flex-wrap items-baseline gap-2">
               <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">

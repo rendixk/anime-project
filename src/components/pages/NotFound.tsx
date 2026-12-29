@@ -11,7 +11,6 @@ interface NotFoundProps {
 export function NotFoundPage({
   title = "Page not found",
   description = "Sorry, we couldn't find the page you're looking for. It might have been moved or deleted.",
-  showBackButton = true,
 }: NotFoundProps) {
   const navigate = useNavigate();
 
@@ -34,17 +33,23 @@ export function NotFoundPage({
       </p>
 
       {/* Recovery Actions */}
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        {showBackButton && (
-          <Button variant="outline" onClick={() => navigate(-1)}>
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Go Back
-          </Button>
-        )}
-        <Button>
-          <Link to="/">
-            <Home className="mr-2 h-4 w-4" />
-            Back to Home
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <Button
+          variant="outline"
+          onClick={() => navigate(-1)}
+          className="inline-flex cursor-pointer items-center justify-center gap-2"
+        >
+          <ArrowLeft className="size-4" />
+          <span>Go Back</span>
+        </Button>
+
+        <Button className="cursor-pointer">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center gap-2"
+          >
+            <Home className="size-4" />
+            <span>Back to Home</span>
           </Link>
         </Button>
       </div>

@@ -157,9 +157,12 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Link to={`/anime/${anime.id}`}>
-                  <ExternalLink className="size-4" />
-                  Details
+                <Link
+                  to={`/anime/${anime.id}`}
+                  className="inline-flex items-center justify-center gap-1.5"
+                >
+                  <ExternalLink className="size-4 shrink-0" />
+                  <span>Details</span>
                 </Link>
               </MotionButton>
             </motion.div>

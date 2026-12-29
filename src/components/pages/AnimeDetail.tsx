@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Heart, Play, Star } from "lucide-react";
+import { ArrowLeft, Heart, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { getKitsuAnimeDetail } from "../api/kitsu-api";
@@ -15,7 +15,6 @@ export const AnimeDetail = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
   const [showFullSynopsis, setShowFullSynopsis] = useState<boolean>(false);
-  const [showTrailer, setShowTrailer] = useState<boolean>(false);
 
   useEffect(() => {
     if (!id) return;
@@ -106,7 +105,7 @@ export const AnimeDetail = () => {
           variant="secondary"
           size="sm"
           onClick={() => navigate(-1)}
-          className="absolute top-4 left-4 cursor-pointer rounded-full backdrop-blur-md"
+          className="absolute top-4 left-4 cursor-pointer rounded-full backdrop-blur-md "
         >
           <ArrowLeft className="mr-1.5 size-4" />
           Back

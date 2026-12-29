@@ -37,7 +37,7 @@ export const AllAnime = () => {
   }, [searchQuery]);
 
   if (loading)
-    return <p className="p-6 text-sm text-muted-foreground">Loading...</p>;
+    return <AnimeCardSkeleton/>
   if (error) return <p className="p-6 text-sm text-destructive">{error}</p>;
 
   return (

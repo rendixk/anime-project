@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Heart, Play, Star } from "lucide-react";
+import { ArrowLeft, Heart, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { getKitsuAnimeDetail } from "../api/kitsu-api";
@@ -15,7 +15,6 @@ export const AnimeDetail = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
   const [showFullSynopsis, setShowFullSynopsis] = useState<boolean>(false);
-  const [showTrailer, setShowTrailer] = useState<boolean>(false);
 
   useEffect(() => {
     if (!id) return;
@@ -25,9 +24,20 @@ export const AnimeDetail = () => {
         setAnime(res.anime);
         setIncluded(res.included);
         setError("");
-      } catch (err) {
-        console.error(err);
-        setError("Failed to load anime details.");
+      } catch (err: unknown) {
+        const error = err as {
+          response?: {
+            status?: number;
+            data?: { errors?: Array<{ detail?: string }> };
+          };
+          message?: string;
+        };
+        const status = error.response?.status;
+        const apiMsg =
+          error.response?.data?.errors?.[0]?.detail ??
+          error.message ??
+          "Unknown error";
+        setError(`Error ${status ?? ""}: ${apiMsg} (id=${id})`);
       } finally {
         setLoading(false);
       }
@@ -103,6 +113,16 @@ export const AnimeDetail = () => {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-black/30" />
+
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => navigate(-1)}
+          className="absolute top-4 left-4 cursor-pointer rounded-full backdrop-blur-md "
+        >
+          <ArrowLeft className="mr-1.5 size-4" />
+          Back
+        </Button>
       </div>
 
       {/* 3. Main Content Container */}
@@ -138,30 +158,6 @@ export const AnimeDetail = () => {
               <p className="mt-1 text-sm font-semibold text-emerald-500">
                 {Number(attr.averageRating).toFixed(1)}% Community Approval
               </p>
-            )}
-
-            {/* Play Trailer Button */}
-            {attr.youtubeVideoId && (
-              <div className="mt-4">
-                <Button
-                  onClick={() => setShowTrailer((prev) => !prev)}
-                  className="cursor-pointer rounded-lg bg-rose-600 text-white hover:bg-rose-700"
-                >
-                  <Play className="mr-2 size-4 fill-current" />
-                  {showTrailer ? "Hide Trailer" : "Play Trailer"}
-                </Button>
-
-                {showTrailer && (
-                  <div className="mt-3 aspect-video w-full overflow-hidden rounded-xl border border-border">
-                    <iframe
-                      className="h-full w-full"
-                      src={`https://www.youtube.com/embed/${attr.youtubeVideoId}`}
-                      title={`${title} Trailer`}
-                      allowFullScreen
-                    />
-                  </div>
-                )}
-              </div>
             )}
 
             {/* Synopsis */}

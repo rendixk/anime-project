@@ -10,7 +10,7 @@ const App = () => {
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<AllAnime/>}/>
-          <Route path="/:id" element={<AnimeDetail />} />
+          <Route path="/anime/:id" element={<AnimeDetail />} />
           <Route path="*" element={<NotFoundPage/>}/>
         </Routes>
       </BrowserRouter>

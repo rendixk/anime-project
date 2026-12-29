@@ -25,9 +25,20 @@ export const AnimeDetail = () => {
         setAnime(res.anime);
         setIncluded(res.included);
         setError("");
-      } catch (err) {
-        console.error(err);
-        setError("Failed to load anime details.");
+      } catch (err: unknown) {
+        const error = err as {
+          response?: {
+            status?: number;
+            data?: { errors?: Array<{ detail?: string }> };
+          };
+          message?: string;
+        };
+        const status = error.response?.status;
+        const apiMsg =
+          error.response?.data?.errors?.[0]?.detail ??
+          error.message ??
+          "Unknown error";
+        setError(`Error ${status ?? ""}: ${apiMsg} (id=${id})`);
       } finally {
         setLoading(false);
       }

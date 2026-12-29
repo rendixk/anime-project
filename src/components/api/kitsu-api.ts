@@ -43,7 +43,7 @@ export const getKitsuAnimeDetail = async (id: string): Promise<{anime: KitsuAnim
   try {
     const res = await kitsuClient.get<KitsuSingleAnimeResponse>(`/anime/${id}`, {
       params: {
-        include: "categories.genres"
+        include: "categories"
       }
     });
     return {

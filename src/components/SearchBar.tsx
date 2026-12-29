@@ -3,32 +3,33 @@ import React, { useEffect, useState, type FormEvent } from "react";
 import { Button } from "./ui/button";
 
 interface SearchBarProps {
-    onSearch: (query: string) => void;
+  onSearch: (query: string) => void;
 }
 
 export const SearchBar = ({ onSearch }: SearchBarProps) => {
-    const [input, setInput] = useState<string>("");
+  const [input, setInput] = useState<string>("");
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            onSearch(input.trim())
-        }, 400);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onSearch(input.trim());
+    }, 400);
 
-        return (() => clearTimeout(timer))
-    }, [input, onSearch]);
+    return () => clearTimeout(timer);
+  }, [input, onSearch]);
 
-    const handleSubmit = (e: FormEvent) => {
-        e.preventDefault();
-        onSearch(input.trim());
-    }
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    onSearch(input.trim());
+  };
 
-    const handleClear = () => {
-        setInput("");
-        onSearch("")
-    }
+  const handleClear = () => {
+    setInput("");
+    onSearch("");
+  };
 
-    return (
-      <React.Fragment>
+  return (
+    <React.Fragment>
+      <div className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-mdsticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
         <form
           onSubmit={handleSubmit}
           className="mx-auto flex w-full max-w-xl items-center gap-2 p-6 pb-0"
@@ -58,6 +59,7 @@ export const SearchBar = ({ onSearch }: SearchBarProps) => {
             Search
           </Button>
         </form>
-      </React.Fragment>
-    );
-}
+      </div>
+    </React.Fragment>
+  );
+};

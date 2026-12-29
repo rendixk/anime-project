@@ -79,8 +79,21 @@ export const AnimeDetail = () => {
       : attr.startDate ?? "Unknown";
 
   return (
-    <div className="min-h-screen bg-background text-foreground pb-12">
-      {/* 1. Hero Cover Banner */}
+    <div className="min-h-screen bg-background pb-12 text-foreground">
+      {/* 1. Sticky Back Button Bar */}
+      <div className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 px-4 py-3 backdrop-blur-md">
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => navigate(-1)}
+          className="cursor-pointer rounded-full"
+        >
+          <ArrowLeft className="mr-1.5 size-4" />
+          Back
+        </Button>
+      </div>
+
+      {/* 2. Hero Cover Banner */}
       <div className="relative h-56 w-full overflow-hidden bg-muted sm:h-72">
         {coverImg && (
           <img
@@ -90,29 +103,19 @@ export const AnimeDetail = () => {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-black/30" />
-
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => navigate(-1)}
-          className="absolute top-4 left-4 cursor-pointer rounded-full backdrop-blur-md"
-        >
-          <ArrowLeft className="mr-1.5 size-4" />
-          Back
-        </Button>
       </div>
 
-      {/* 2. Main Content Container */}
+      {/* 3. Main Content Container */}
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row">
-          {/* Left Column: Overlapping Poster */}
-          <div className="-mt-24 w-36 shrink-0 sm:-mt-28 sm:w-48">
+          {/* Left Column: Overlapping Poster (fixed z-index & mobile margin) */}
+          <div className="relative z-10 -mt-16 w-36 shrink-0 sm:-mt-28 sm:w-48">
             <div className="overflow-hidden rounded-xl border border-border bg-card shadow-lg">
               {posterImg ? (
                 <img
                   src={posterImg}
                   alt={title}
-                  className="aspect-[2/3] w-full object-cover"
+                  className="aspect-[2/3] w-full object-cover object-top"
                 />
               ) : (
                 <div className="flex aspect-[2/3] items-center justify-center bg-muted text-xs text-muted-foreground">
@@ -236,7 +239,7 @@ export const AnimeDetail = () => {
                 </div>
                 <div>
                   <span className="font-medium text-foreground">Type: </span>
-                  <span className="text-muted-foreground uppercase">
+                  <span className="uppercase text-muted-foreground">
                     {attr.subtype ?? attr.showType ?? "N/A"}
                   </span>
                 </div>

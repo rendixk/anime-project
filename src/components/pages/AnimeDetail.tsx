@@ -148,30 +148,6 @@ export const AnimeDetail = () => {
               </p>
             )}
 
-            {/* Play Trailer Button */}
-            {attr.youtubeVideoId && (
-              <div className="mt-4">
-                <Button
-                  onClick={() => setShowTrailer((prev) => !prev)}
-                  className="cursor-pointer rounded-lg bg-rose-600 text-white hover:bg-rose-700"
-                >
-                  <Play className="mr-2 size-4 fill-current" />
-                  {showTrailer ? "Hide Trailer" : "Play Trailer"}
-                </Button>
-
-                {showTrailer && (
-                  <div className="mt-3 aspect-video w-full overflow-hidden rounded-xl border border-border">
-                    <iframe
-                      className="h-full w-full"
-                      src={`https://www.youtube.com/embed/${attr.youtubeVideoId}`}
-                      title={`${title} Trailer`}
-                      allowFullScreen
-                    />
-                  </div>
-                )}
-              </div>
-            )}
-
             {/* Synopsis */}
             <div className="mt-5">
               <p

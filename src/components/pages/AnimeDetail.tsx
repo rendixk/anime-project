@@ -4,7 +4,7 @@ import { ArrowLeft, Heart, Play, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { getKitsuAnimeDetail } from "../api/kitsu-api";
-import type { KitsuAnime, KitsuIncludedResource } from "../types/kitsu-types";
+import type { KitsuAnime, KitsuIncludedResource } from "@/components/types/kitsu-types";
 
 export const AnimeDetail = () => {
   const { id } = useParams<{ id: string }>();

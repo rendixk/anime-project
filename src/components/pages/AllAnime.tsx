@@ -3,6 +3,7 @@ import type { KitsuAnime } from "../types/kitsu-types";
 import { getKitsuAllAnime, searchAnime } from "@/components/api/kitsu-api";
 import AnimeCard from "@/components/shadcn-space/card/card-24";
 import { SearchBar } from "@/components/SearchBar";
+import { AnimeCardSkeleton } from "../AnimeSkeletonCard";
 
 export const AllAnime = () => {
   const [animeData, setAnimeData] = useState<KitsuAnime[] | null>(null);
@@ -44,9 +45,11 @@ export const AllAnime = () => {
       <SearchBar onSearch={handleSearch} />
 
       {loading && (
-        <p className="p-6 text-center text-sm text-muted-foreground">
-          Loading...
-        </p>
+        <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <AnimeCardSkeleton key={i} />
+          ))}
+        </div>
       )}
 
       {!loading && error && (

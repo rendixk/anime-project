@@ -1,6 +1,8 @@
 import React from 'react'
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { AllAnime } from './components/pages/AllAnime'
+import { AnimeDetail } from './components/pages/AnimeDetail'
+import { NotFoundPage } from './components/pages/NotFound'
 
 const App = () => {
   return (
@@ -8,6 +10,8 @@ const App = () => {
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<AllAnime/>}/>
+          <Route path="/:id" element={<AnimeDetail />} />
+          <Route path="*" element={<NotFoundPage/>}/>
         </Routes>
       </BrowserRouter>
     </React.Fragment>

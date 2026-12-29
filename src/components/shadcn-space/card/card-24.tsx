@@ -157,7 +157,7 @@ const AnimeCard = ({ anime }: AnimeCardProps) => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Link to={`/anime/${anime.id}`}>
+                <Link to={`/${anime.id}`}>
                   <ExternalLink className="size-4" />
                   Details
                 </Link>

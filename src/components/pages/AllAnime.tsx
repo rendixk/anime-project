@@ -4,21 +4,29 @@ import { getKitsuAllAnime, searchAnime } from "@/components/api/kitsu-api";
 import AnimeCard from "@/components/shadcn-space/card/card-24";
 import { SearchBar } from "@/components/SearchBar";
 import { AnimeCardSkeleton } from "../AnimeSkeletonCard";
+import { useSearchParams } from "react-router-dom";
 
 export const AllAnime = () => {
   const [animeData, setAnimeData] = useState<KitsuAnime[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const searchQuery = searchParams.get("q") || "";
 
   const handleSearch = useCallback((query: string) => {
-    setSearchQuery((prev) => {
-      if (prev === query) return prev;
-      setError("");
-      setLoading(false);
-      return query;
-    });
-  }, []);
+    if(query === searchQuery) return;
+
+    setLoading(false);
+    setError("");
+
+    if (query) {
+      setSearchParams({ q: query }, { replace: true });
+    }
+    else {
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchQuery, setSearchParams]);
 
   useEffect(() => {
     const loadData = async () => {
@@ -43,7 +51,7 @@ export const AllAnime = () => {
   return (
     <React.Fragment>
       <div className="min-h-screen">
-        <SearchBar onSearch={handleSearch} />
+        <SearchBar onSearch={handleSearch} initialQuery={searchQuery} />
 
         {loading && (
           <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

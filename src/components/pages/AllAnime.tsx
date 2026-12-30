@@ -15,13 +15,13 @@ export const AllAnime = () => {
 
   const handleSearch = useCallback((query: string) => {
     setSearchQuery((prev) => {
-      if(prev === query) return prev;
-      setCount(count)
+      if (prev === query) return prev;
+      setCount(10);
       setError("");
-      setLoading(true);
-      return query
-    })
-  }, [])
+      setLoading(false);
+      return query;
+    });
+  }, []);
 
   useEffect(() => {
     const loadData = async () => {

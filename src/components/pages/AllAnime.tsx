@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import type { KitsuAnime } from "../types/kitsu-types";
 import { getKitsuAllAnime, searchAnime } from "@/components/api/kitsu-api";
 import AnimeCard from "@/components/shadcn-space/card/card-24";
@@ -41,28 +41,30 @@ export const AllAnime = () => {
   if (error) return <p className="p-6 text-sm text-destructive">{error}</p>;
 
   return (
-    <div className="min-h-screen">
-      <SearchBar onSearch={handleSearch} />
+    <React.Fragment>
+      <div className="min-h-screen">
+        <SearchBar onSearch={handleSearch} />
 
-      {loading && (
-        <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <AnimeCardSkeleton key={i} />
-          ))}
-        </div>
-      )}
+        {loading && (
+          <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <AnimeCardSkeleton key={i} />
+            ))}
+          </div>
+        )}
 
-      {!loading && error && (
-        <p className="p-6 text-center text-sm text-destructive">{error}</p>
-      )}
+        {!loading && error && (
+          <p className="p-6 text-center text-sm text-destructive">{error}</p>
+        )}
 
-      {!loading && !error && (
-        <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {animeData?.map((anime) => (
-            <AnimeCard key={anime.id} anime={anime} />
-          ))}
-        </div>
-      )}
-    </div>
+        {!loading && !error && (
+          <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {animeData?.map((anime) => (
+              <AnimeCard key={anime.id} anime={anime} />
+            ))}
+          </div>
+        )}
+      </div>
+    </React.Fragment>
   );
 };

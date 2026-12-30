@@ -1,5 +1,5 @@
 import { Search, X } from "lucide-react";
-import React, { useEffect, useState, type FormEvent } from "react";
+import React, { useEffect, useState, type SyntheticEvent } from "react";
 import { Button } from "./ui/button";
 
 interface SearchBarProps {
@@ -17,7 +17,7 @@ export const SearchBar = ({ onSearch }: SearchBarProps) => {
     return () => clearTimeout(timer);
   }, [input, onSearch]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSearch(input.trim());
   };

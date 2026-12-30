@@ -16,8 +16,9 @@ export const AllAnime = () => {
   const handleSearch = useCallback((query: string) => {
     setSearchQuery((prev) => {
       if(prev === query) return prev;
+      setCount(count)
       setError("");
-      setLoading(false);
+      setLoading(true);
       return query
     })
   }, [])

@@ -1,5 +1,5 @@
 import { Search, X } from "lucide-react";
-import React, { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import { Button } from "./ui/button";
 
 interface SearchBarProps {
@@ -9,13 +9,8 @@ interface SearchBarProps {
 
 export const SearchBar = ({ initialQuery = "", onSearch }: SearchBarProps) => {
   const [input, setInput] = useState(initialQuery);
-  // const isInitialRender = useRef(true);
 
   useEffect(() => {
-    // if (isInitialRender.current) {
-    //   isInitialRender.current = false;
-    //   return;
-    // }
 
     const timer = setTimeout(() => {
       onSearch(input.trim());

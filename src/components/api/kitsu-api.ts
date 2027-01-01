@@ -2,7 +2,7 @@ import axios from "axios";
 import type { KitsuAnime, KitsuAnimeResponse, KitsuIncludedResource, KitsuSingleAnimeResponse } from "../types/kitsu-types";
 
 const kitsuClient = axios.create({
-  baseURL: "https://kitsu.app/api/edge",
+  baseURL: import.meta.env.VITE_ANIME_URL,
   headers: {
     Accept: "application/vnd.api+json",
     "Content-Type": "application/vnd.api+json",
